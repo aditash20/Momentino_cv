@@ -8,12 +8,13 @@ parser = argparse.ArgumentParser()
 
 parser.add_argument("--input_folder")
 parser.add_argument("--output_folder")
+parser.add_argument("--model_path")
 args = parser.parse_args()
 inp_fol = args.input_folder
 out_fol = args.output_folder
-
+model_path = args.model_path
 os.makedirs(out_fol, exist_ok=True)
-openvino_model = YOLO("/home/adisharmaruda1/Desktop/momentino/Momentino_cv/yolov8n-oiv7_openvino_model")
+openvino_model = YOLO(model_path)
 for i in os.listdir(inp_fol):
     if i.lower().endswith(("jpg", "jpeg", "png")):
         results = openvino_model.predict(source=os.path.join(inp_fol, i), classes=[322, 594, 216, 63,7, 160, 96])
